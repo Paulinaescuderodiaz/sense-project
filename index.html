@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Tareas - Proyecto JavaScript</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📋 Gestor de Tareas Interactivo</h1>
+            <p class="subtitle">Proyecto JavaScript ES6+ con POO, DOM y APIs</p>
+        </header>
+
+        <!-- Panel de Control -->
+        <div class="control-panel">
+            <div class="stats">
+                <div class="stat-card">
+                    <span class="stat-number" id="totalTareas">0</span>
+                    <span class="stat-label">Total</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="tareasActivas">0</span>
+                    <span class="stat-label">Activas</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="tareasCompletadas">0</span>
+                    <span class="stat-label">Completadas</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulario para agregar tareas -->
+        <div class="form-container">
+            <h2>➕ Nueva Tarea</h2>
+            <form id="formTarea" class="task-form">
+                <div class="form-group">
+                    <label for="descripcion">Descripción:</label>
+                    <input 
+                        type="text" 
+                        id="descripcion" 
+                        name="descripcion"
+                        placeholder="Escribe tu tarea aquí..."
+                        required
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="prioridad">Prioridad:</label>
+                        <select id="prioridad" name="prioridad">
+                            <option value="baja">🟢 Baja</option>
+                            <option value="media" selected>🟡 Media</option>
+                            <option value="alta">🔴 Alta</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fechaLimite">Fecha límite:</label>
+                        <input 
+                            type="date" 
+                            id="fechaLimite" 
+                            name="fechaLimite"
+                        >
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="btnAgregar">
+                        <span class="btn-text">Agregar Tarea</span>
+                        <span class="btn-loader" style="display: none;">⏳</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="btnCargarAPI">
+                        📥 Cargar desde API
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="btnLimpiar">
+                        🗑️ Limpiar Todo
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Filtros -->
+        <div class="filters">
+            <button class="filter-btn active" data-filter="todas">Todas</button>
+            <button class="filter-btn" data-filter="activas">Activas</button>
+            <button class="filter-btn" data-filter="completadas">Completadas</button>
+            <button class="filter-btn" data-filter="alta">Alta Prioridad</button>
+        </div>
+
+        <!-- Lista de tareas -->
+        <div class="tasks-container">
+            <h2>📝 Mis Tareas</h2>
+            <div id="listaTareas" class="tasks-list">
+                <!-- Las tareas se agregarán dinámicamente aquí -->
+                <div class="empty-state" id="emptyState">
+                    <p>📭 No hay tareas aún</p>
+                    <p class="empty-subtitle">¡Agrega tu primera tarea arriba!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notificaciones -->
+        <div id="notificaciones" class="notifications-container"></div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Proyecto JavaScript ES6+ | POO, DOM, Eventos y APIs</p>
+            <p class="footer-info">
+                ⏰ Última actualización: <span id="ultimaActualizacion">--</span>
+            </p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
